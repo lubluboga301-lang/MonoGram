@@ -1944,6 +1944,7 @@ function ProfilePage() {
     if (event.target !== event.currentTarget || event.propertyName !== 'height' || profileBannerExpandedRef.current) return;
     profilePageRef.current?.classList.remove('tg-profile-banner-expanded');
     profilePageRef.current?.classList.remove('tg-profile-collapsing');
+    profilePageRef.current?.classList.add('tg-profile-collapse-cleanup');
     if (profileContentRef.current) {
       profileContentRef.current.style.top = '';
       profileContentRef.current.style.bottom = '';
@@ -1968,6 +1969,9 @@ function ProfilePage() {
         avatar.style.opacity = '';
       }
     }
+    requestAnimationFrame(() => {
+      profilePageRef.current?.classList.remove('tg-profile-collapse-cleanup');
+    });
   }
 
   function finishProfilePull(event: TouchEvent<HTMLDivElement>) {
